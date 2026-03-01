@@ -1,0 +1,20 @@
+- name: nginx installation
+  hosts: server1
+  become: yes
+
+  vars_files:
+    - vault.yml
+
+  tasks:
+  - name: nginx
+    dnf: 
+      name: nginx
+      state: present
+
+  - name: Enable nginx
+    systemd:
+      name: nginx
+      state: started
+      enabled: yes
+
+  

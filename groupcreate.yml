@@ -1,0 +1,11 @@
+- name: group creation on two servers
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: create group
+      ansible.builtin.group:
+        name: orugroup
+        gid: 6090
+        state: present
+        system: yes

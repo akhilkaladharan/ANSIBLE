@@ -1,0 +1,23 @@
+- name: user creation on two servers
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: user creation aws
+      ansible.builtin.user:
+        name: johncena
+        state: present
+        shell: /bin/bash
+        groups: 
+        create_home: yes
+
+    - name: user creation ubuntu
+      ansible.builtin.user:
+        name: undertaker
+        state: present
+        shell: /bin/bash
+        create_home: yes
+
+    
+
+

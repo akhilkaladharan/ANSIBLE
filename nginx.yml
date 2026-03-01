@@ -1,0 +1,36 @@
+- name: Installation of nginx
+  hosts: server1
+  become: yes
+
+  tasks:
+    - name: Install nginx
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Start and enable nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Copy document root/template
+      ansible.builtin.copy:
+        src: /home/akhil/ansible/maison/
+        dest: /var/www/html/
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Copy nginx config
+      ansible.builtin.copy:
+        src: /home/akhil/ansible/nginx.conf
+        dest: /etc/nginx/conf.d/nginx.conf
+      notify: restart nginx
+
+  handlers:
+    - name: restart nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: restarted

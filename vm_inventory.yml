@@ -1,0 +1,6 @@
+all:
+  hosts:
+    server1:
+      ansible_user: synnefo
+      ansible_host: 172.16.88.81
+      ansible_ssh_private_key_file: /home/akhil/.ssh/id_rsa
